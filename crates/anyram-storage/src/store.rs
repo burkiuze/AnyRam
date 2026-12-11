@@ -719,6 +719,7 @@ mod tests {
             .query_row("PRAGMA journal_mode", [], |r| r.get(0))
             .unwrap();
         assert_eq!(mode, "wal");
+        drop(s); // Windows cannot delete an open database
         std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 
@@ -861,6 +862,7 @@ mod tests {
         let after = s.stats().unwrap();
         assert!(after.process_samples < before.process_samples);
         assert_eq!(after.newest, before.newest, "newest data is kept");
+        drop(s); // Windows cannot delete an open database
         std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 

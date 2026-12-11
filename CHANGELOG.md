@@ -33,3 +33,6 @@ has its own `schema_version` (currently `1.0`).
 
 - Sampler no longer reports a sampling gap when the interval is shortened
   (e.g. when the desktop window becomes visible again).
+- Tests: close SQLite connections before deleting temp directories (Windows),
+  accept enum-valued metrics such as the macOS pressure level, and keep the
+  benchmark child process detached from the test harness pipes.

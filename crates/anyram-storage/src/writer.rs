@@ -275,6 +275,7 @@ mod tests {
         );
         let s = Store::open(&path).unwrap();
         assert_eq!(s.stats().unwrap().system_samples, 46);
+        drop(s); // Windows cannot delete an open database
         std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 

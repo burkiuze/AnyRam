@@ -59,7 +59,9 @@ fn assert_envelope(v: &Value, kind: &str) {
 fn assert_metric(m: &Value) {
     let status = m["status"].as_str().expect("metric.status");
     if status == "available" {
-        assert!(m["value"].is_number() || m["value"].is_object(), "{m}");
+        // Numbers, structured values, or an enum such as macOS's native
+        // pressure level ("normal").
+        assert!(!m["value"].is_null(), "available metric needs a value: {m}");
     } else {
         assert!(m["value"].is_null(), "unavailable metric must be null: {m}");
         assert!(
@@ -448,6 +450,23 @@ fn benchmark_command_and_compare() {
     );
 }
 
+/// Alive and not a zombie (an orphan may stay a zombie where PID 1 does not
+/// reap, e.g. in some containers).
+#[cfg(unix)]
+fn is_running(pid: u64) -> bool {
+    let out = std::process::Command::new("ps")
+        .args(["-o", "stat=", "-p", &pid.to_string()])
+        .output()
+        .expect("run ps");
+    let stat = String::from_utf8_lossy(&out.stdout);
+    out.status.success() && !stat.trim().is_empty() && !stat.trim_start().starts_with('Z')
+}
+
+#[cfg(not(unix))]
+fn is_running(_pid: u64) -> bool {
+    true
+}
+
 #[test]
 fn benchmark_timeout_leaves_command_running_by_default() {
     if cfg!(windows) {
@@ -466,18 +485,18 @@ fn benchmark_timeout_leaves_command_running_by_default() {
             "--output",
             path.to_str().unwrap(),
             "--",
-            "sleep",
-            "30",
+            "sh",
+            "-c",
+            // Detach the child's output from our pipes, otherwise
+            // `output()` waits for the child to exit.
+            "exec sleep 30 >/dev/null 2>&1",
         ],
     );
     assert!(out.status.success());
     let v: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     assert_eq!(v["end_reason"], "duration_elapsed");
     let pid = v["target"]["pid"].as_u64().unwrap();
-    assert!(
-        Path::new(&format!("/proc/{pid}")).exists() || !Path::new("/proc").exists(),
-        "child must keep running"
-    );
+    assert!(is_running(pid), "child must keep running");
     let _ = Command::new("kill").arg(pid.to_string()).status();
 
     let out = run(
@@ -492,8 +511,9 @@ fn benchmark_timeout_leaves_command_running_by_default() {
             "--output",
             path.to_str().unwrap(),
             "--",
-            "sleep",
-            "30",
+            "sh",
+            "-c",
+            "exec sleep 30 >/dev/null 2>&1",
         ],
     );
     assert!(out.status.success());
