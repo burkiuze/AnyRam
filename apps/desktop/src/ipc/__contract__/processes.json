@@ -1,0 +1,72 @@
+{
+  "note": null,
+  "processes": [
+    {
+      "access": "full",
+      "anon_rss_bytes": 209326080,
+      "cpu_percent": 0.0,
+      "identity": {
+        "pid": 520,
+        "start_time_ms": 1797027077100
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 455,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": null,
+      "rss_bytes": 254533632,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "trend": null,
+      "uss_bytes": null,
+      "virtual_bytes": 1516544000
+    },
+    {
+      "access": "full",
+      "anon_rss_bytes": 73084928,
+      "cpu_percent": 0.24989914894104004,
+      "identity": {
+        "pid": 455,
+        "start_time_ms": 1797027074950
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 445,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": null,
+      "rss_bytes": 189677568,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "trend": null,
+      "uss_bytes": null,
+      "virtual_bytes": 74918707200
+    },
+    {
+      "access": "full",
+      "anon_rss_bytes": 112267264,
+      "cpu_percent": 0.0,
+      "identity": {
+        "pid": 645,
+        "start_time_ms": 1797027098170
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 644,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": null,
+      "rss_bytes": 164425728,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "trend": null,
+      "uss_bytes": null,
+      "virtual_bytes": 33651220480
+    }
+  ],
+  "timestamp": "2026-12-11T23:04:22.441Z"
+}

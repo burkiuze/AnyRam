@@ -1,0 +1,64 @@
+{
+  "last_report": null,
+  "running": null,
+  "watched": {
+    "error": null,
+    "growth": {
+      "confidence": null,
+      "duration_secs": 0.0,
+      "end_bytes": null,
+      "evidence": [],
+      "growth_bytes": null,
+      "identity": {
+        "pid": 24611,
+        "start_time_ms": 1797030260880
+      },
+      "label": "example",
+      "limitations": [],
+      "metric": "anon",
+      "name": "example",
+      "rate_bytes_per_sec": null,
+      "rate_mib_per_min": null,
+      "reason": "no samples after the warm-up period",
+      "samples": 0,
+      "start_bytes": null,
+      "verdict": "insufficient_data"
+    },
+    "metric": "anon",
+    "sample": {
+      "access": "full",
+      "anon_rss_bytes": 978944,
+      "cpu_percent": null,
+      "identity": {
+        "pid": 24611,
+        "start_time_ms": 1797030260880
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 24114,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": 6548480,
+      "rss_bytes": 8486912,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "uss_bytes": 6295552,
+      "virtual_bytes": 288206848
+    },
+    "series": [
+      [
+        1797030261440,
+        851968
+      ],
+      [
+        1797030262441,
+        905216
+      ]
+    ]
+  },
+  "watched_identity": {
+    "pid": 24611,
+    "start_time_ms": 1797030260880
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "quota_mib": 100,
+  "retention_days": 7,
+  "stats": {
+    "alerts": 0,
+    "gaps": 0,
+    "newest": "2026-12-11T23:04:22.441Z",
+    "oldest": "2026-12-11T23:04:21.440Z",
+    "path": "example",
+    "process_samples": 26,
+    "schema_version": 1,
+    "size_bytes": 69760,
+    "system_minutes": 0,
+    "system_samples": 2
+  },
+  "status": {
+    "degraded": false,
+    "enabled": true,
+    "error": null,
+    "lost": 0,
+    "writing": true,
+    "written": 2
+  }
+}

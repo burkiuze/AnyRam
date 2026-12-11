@@ -1,0 +1,106 @@
+{
+  "alerts": [],
+  "growth": [
+    {
+      "confidence": null,
+      "duration_secs": 1.000999927520752,
+      "end_bytes": null,
+      "evidence": [],
+      "growth_bytes": null,
+      "identity": {
+        "pid": 455,
+        "start_time_ms": 1797027074950
+      },
+      "label": "example",
+      "limitations": [],
+      "metric": "anon",
+      "name": "example",
+      "rate_bytes_per_sec": null,
+      "rate_mib_per_min": null,
+      "reason": "observed 2 samples over 1s; need at least 100 samples over 10m 00s",
+      "samples": 2,
+      "start_bytes": null,
+      "verdict": "insufficient_data"
+    },
+    {
+      "confidence": null,
+      "duration_secs": 0.0,
+      "end_bytes": null,
+      "evidence": [],
+      "growth_bytes": null,
+      "identity": {
+        "pid": 24114,
+        "start_time_ms": 1797030256150
+      },
+      "label": "example",
+      "limitations": [],
+      "metric": "anon",
+      "name": "example",
+      "rate_bytes_per_sec": null,
+      "rate_mib_per_min": null,
+      "reason": "no samples after the warm-up period",
+      "samples": 0,
+      "start_bytes": null,
+      "verdict": "insufficient_data"
+    },
+    {
+      "confidence": null,
+      "duration_secs": 1.000999927520752,
+      "end_bytes": null,
+      "evidence": [],
+      "growth_bytes": null,
+      "identity": {
+        "pid": 645,
+        "start_time_ms": 1797027098170
+      },
+      "label": "example",
+      "limitations": [],
+      "metric": "anon",
+      "name": "example",
+      "rate_bytes_per_sec": null,
+      "rate_mib_per_min": null,
+      "reason": "observed 2 samples over 1s; need at least 100 samples over 10m 00s",
+      "samples": 2,
+      "start_bytes": null,
+      "verdict": "insufficient_data"
+    }
+  ],
+  "min_duration_secs": 600,
+  "observed_secs": 1.001,
+  "prediction": {
+    "reason": "need at least 15 minutes of uninterrupted history (have 0 min)",
+    "status": "unavailable"
+  },
+  "pressure": {
+    "capped_single_signal": false,
+    "explanation": "Normal: all evaluated signals are within normal ranges.",
+    "level": "normal",
+    "missing": [
+      "commit_ratio: commit limit is not enforced on this system (overcommit)"
+    ],
+    "raw_level": "normal",
+    "signals": [
+      {
+        "detail": "93.9% of total memory available (Elevated below 20%, High below 10%, Critical below 5%)",
+        "id": "available_ratio",
+        "level": "normal",
+        "unit": "%",
+        "value": 93.8558878070326
+      },
+      {
+        "detail": "some task stalled on memory 0.0% of the last 10 s",
+        "id": "psi_some_avg10",
+        "level": "normal",
+        "unit": "%",
+        "value": 0.0
+      },
+      {
+        "detail": "all tasks stalled on memory 0.0% of the last 10 s",
+        "id": "psi_full_avg10",
+        "level": "normal",
+        "unit": "%",
+        "value": 0.0
+      }
+    ]
+  }
+}

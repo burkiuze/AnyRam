@@ -1,0 +1,245 @@
+{
+  "history": [
+    {
+      "available": 15831810048,
+      "cache": 5435695104,
+      "gap_before": false,
+      "swap_used": 0,
+      "t": "2026-12-11T23:04:21.440Z",
+      "total": 16868691968,
+      "used_estimate": 1036881920
+    },
+    {
+      "available": 15832260608,
+      "cache": 5435785216,
+      "gap_before": false,
+      "swap_used": 0,
+      "t": "2026-12-11T23:04:22.441Z",
+      "total": 16868691968,
+      "used_estimate": 1036431360
+    }
+  ],
+  "history_status": {
+    "degraded": false,
+    "enabled": true,
+    "error": null,
+    "lost": 0,
+    "writing": true,
+    "written": 0
+  },
+  "prediction": {
+    "reason": "need at least 15 minutes of uninterrupted history (have 0 min)",
+    "status": "unavailable"
+  },
+  "pressure": {
+    "capped_single_signal": false,
+    "explanation": "Normal: all evaluated signals are within normal ranges.",
+    "level": "normal",
+    "missing": [
+      "commit_ratio: commit limit is not enforced on this system (overcommit)"
+    ],
+    "raw_level": "normal",
+    "signals": [
+      {
+        "detail": "93.9% of total memory available (Elevated below 20%, High below 10%, Critical below 5%)",
+        "id": "available_ratio",
+        "level": "normal",
+        "unit": "%",
+        "value": 93.8558878070326
+      },
+      {
+        "detail": "some task stalled on memory 0.0% of the last 10 s",
+        "id": "psi_some_avg10",
+        "level": "normal",
+        "unit": "%",
+        "value": 0.0
+      },
+      {
+        "detail": "all tasks stalled on memory 0.0% of the last 10 s",
+        "id": "psi_full_avg10",
+        "level": "normal",
+        "unit": "%",
+        "value": 0.0
+      }
+    ]
+  },
+  "sampler": {
+    "dropped": 0,
+    "gaps": 0,
+    "interval_ms": 1000,
+    "last_collect_micros": 4237,
+    "last_sample_at": "2026-12-11T23:04:22.441Z",
+    "paused": false,
+    "produced": 2,
+    "visible": true
+  },
+  "self_usage": {
+    "cpu_percent": 0.24989914894104004,
+    "pid": 24611,
+    "rss_bytes": 8364032
+  },
+  "snapshot": {
+    "available_bytes": {
+      "quality": "exact",
+      "source": "/proc/meminfo:MemAvailable",
+      "status": "available",
+      "value": 15832260608
+    },
+    "cache_bytes": {
+      "quality": "derived",
+      "reason": "Cached + Buffers + SReclaimable - Shmem (/proc/meminfo)",
+      "status": "available",
+      "value": 5435785216
+    },
+    "cgroup": null,
+    "commit_limit_bytes": {
+      "quality": "exact",
+      "source": "/proc/meminfo:CommitLimit",
+      "status": "available",
+      "value": 8434343936
+    },
+    "commit_limit_enforced": false,
+    "commit_used_bytes": {
+      "quality": "exact",
+      "source": "/proc/meminfo:Committed_AS",
+      "status": "available",
+      "value": 1017864192
+    },
+    "compressed_bytes": {
+      "reason": "zram/zswap accounting is not reported in this release",
+      "status": "unsupported",
+      "value": null
+    },
+    "free_bytes": {
+      "quality": "exact",
+      "source": "/proc/meminfo:MemFree",
+      "status": "available",
+      "value": 10716864512
+    },
+    "native_pressure": {
+      "reason": "Linux exposes PSI instead of a native pressure level",
+      "status": "unsupported",
+      "value": null
+    },
+    "paging": {
+      "quality": "exact",
+      "source": "/proc/vmstat",
+      "status": "available",
+      "value": {
+        "major_faults": 43393,
+        "swap_in_pages": 0,
+        "swap_out_pages": 0
+      }
+    },
+    "process_count": 91,
+    "psi": {
+      "quality": "exact",
+      "source": "/proc/pressure/memory",
+      "status": "available",
+      "value": {
+        "full_avg10": 0.0,
+        "full_avg300": 0.0,
+        "full_avg60": 0.0,
+        "full_total_us": 0,
+        "some_avg10": 0.0,
+        "some_avg300": 0.0,
+        "some_avg60": 0.0,
+        "some_total_us": 0
+      }
+    },
+    "swap_total_bytes": {
+      "quality": "exact",
+      "source": "/proc/meminfo:SwapTotal",
+      "status": "available",
+      "value": 0
+    },
+    "swap_used_bytes": {
+      "quality": "derived",
+      "reason": "SwapTotal - SwapFree (/proc/meminfo)",
+      "status": "available",
+      "value": 0
+    },
+    "timestamp": "2026-12-11T23:04:22.441Z",
+    "total_bytes": {
+      "quality": "exact",
+      "source": "/proc/meminfo:MemTotal",
+      "status": "available",
+      "value": 16868691968
+    },
+    "used_estimate_bytes": {
+      "quality": "derived",
+      "reason": "total_bytes - available_bytes",
+      "status": "available",
+      "value": 1036431360
+    }
+  },
+  "top_processes": [
+    {
+      "access": "full",
+      "anon_rss_bytes": 209326080,
+      "cpu_percent": 0.0,
+      "identity": {
+        "pid": 520,
+        "start_time_ms": 1797027077100
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 455,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": null,
+      "rss_bytes": 254533632,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "trend": null,
+      "uss_bytes": null,
+      "virtual_bytes": 1516544000
+    },
+    {
+      "access": "full",
+      "anon_rss_bytes": 73084928,
+      "cpu_percent": 0.24989914894104004,
+      "identity": {
+        "pid": 455,
+        "start_time_ms": 1797027074950
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 445,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": null,
+      "rss_bytes": 189677568,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "trend": null,
+      "uss_bytes": null,
+      "virtual_bytes": 74918707200
+    },
+    {
+      "access": "full",
+      "anon_rss_bytes": 112267264,
+      "cpu_percent": 0.0,
+      "identity": {
+        "pid": 645,
+        "start_time_ms": 1797027098170
+      },
+      "name": "example",
+      "owned_by_current_user": true,
+      "page_faults": null,
+      "parent_pid": 644,
+      "private_commit_bytes": null,
+      "private_working_set_bytes": null,
+      "pss_bytes": null,
+      "rss_bytes": 164425728,
+      "status": "sleeping",
+      "swap_bytes": 0,
+      "trend": null,
+      "uss_bytes": null,
+      "virtual_bytes": 33651220480
+    }
+  ],
+  "window_secs": 300
+}

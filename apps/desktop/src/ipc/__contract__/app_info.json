@@ -1,0 +1,36 @@
+{
+  "anyram_version": "0.1.0",
+  "capabilities": [
+    {
+      "name": "example",
+      "source": "/proc/meminfo:MemTotal",
+      "status": "available"
+    },
+    {
+      "name": "example",
+      "note": "kernel estimate of memory available without swapping (Linux >= 3.14)",
+      "source": "/proc/meminfo:MemAvailable",
+      "status": "available"
+    },
+    {
+      "name": "example",
+      "note": "unused memory; low values are normal",
+      "source": "/proc/meminfo:MemFree",
+      "status": "available"
+    }
+  ],
+  "config_error": null,
+  "config_path": null,
+  "database_path": "example",
+  "platform": {
+    "adapter": "linux-procfs",
+    "arch": "x86_64",
+    "kernel_version": "example",
+    "logical_cpus": 4,
+    "os": "linux",
+    "os_version": "example",
+    "page_size": 4096
+  },
+  "schema_version": "1.0",
+  "self_pid": 24611
+}

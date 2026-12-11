@@ -1,0 +1,71 @@
+{
+  "config": {
+    "history": {
+      "enabled": true,
+      "process_retention_hours": 24,
+      "processes_per_sample": 50,
+      "quota_mib": 100,
+      "raw_system_retention_hours": 24,
+      "retention_days": 7
+    },
+    "leak": {
+      "max_drawdown_fraction": 0.5,
+      "min_duration_secs": 600,
+      "min_growth_bytes": 33554432,
+      "min_late_rate_fraction": 0.3,
+      "min_rising_fraction": 0.6,
+      "min_samples": 100,
+      "warmup_secs": 120
+    },
+    "prediction": {
+      "horizons_secs": [
+        300,
+        900
+      ],
+      "max_window_secs": 3600,
+      "min_window_secs": 900
+    },
+    "pressure": {
+      "available_ratio": [
+        0.2,
+        0.1,
+        0.05
+      ],
+      "commit_ratio": [
+        0.8,
+        0.9,
+        0.97
+      ],
+      "consecutive_samples": 3,
+      "hysteresis_margin": 0.15,
+      "psi_full_avg10": [
+        1.0,
+        5.0,
+        15.0
+      ],
+      "psi_some_avg10": [
+        5.0,
+        15.0,
+        30.0
+      ],
+      "swap_in_bytes_per_sec": [
+        1048576.0,
+        10485760.0,
+        52428800.0
+      ]
+    },
+    "sampling": {
+      "deep_interval_secs": 30,
+      "interval_secs": 1,
+      "low_power_interval_secs": 10
+    },
+    "ui": {
+      "close_behavior": "quit",
+      "language": "en",
+      "privacy_notice_acknowledged": false,
+      "theme": "system"
+    }
+  },
+  "error": null,
+  "path": null
+}

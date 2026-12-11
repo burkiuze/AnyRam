@@ -1,0 +1,46 @@
+[package]
+name = "anyram-desktop"
+description = "AnyRAM desktop app (Tauri 2)"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "Apache-2.0"
+repository = "https://github.com/burkiuze/AnyRam"
+publish = false
+
+# Kept outside the root Cargo workspace so that CLI-only builds and CI jobs
+# never need the WebView system libraries. It has its own Cargo.lock.
+[workspace]
+
+[lib]
+name = "anyram_desktop_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+anyram-analysis = { path = "../../../crates/anyram-analysis" }
+anyram-core = { path = "../../../crates/anyram-core" }
+anyram-platform = { path = "../../../crates/anyram-platform" }
+anyram-storage = { path = "../../../crates/anyram-storage" }
+directories = "6.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.13", features = [] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

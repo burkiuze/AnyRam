@@ -224,7 +224,8 @@ fn run(
     source.on_sampler_thread_start();
     let mut seq: u64 = 0;
     let mut tick: u64 = 0;
-    let mut last_tick: Option<Instant> = None;
+    // (start of the previous tick, interval that was in effect after it)
+    let mut last_tick: Option<(Instant, Duration)> = None;
     if !config.sample_immediately && ctl.signal.sleep(ctl.interval()) {
         return;
     }
@@ -242,10 +243,13 @@ fn run(
             continue;
         }
         let started = Instant::now();
-        let gap = last_tick.is_some_and(|prev| {
-            started.duration_since(prev).as_secs_f64() > interval.as_secs_f64() * GAP_FACTOR
+        // Judge the spacing against the longer of the old and new interval,
+        // so switching e.g. from 10 s to 2 s is not mistaken for a gap.
+        let gap = last_tick.is_some_and(|(prev, prev_interval)| {
+            started.duration_since(prev).as_secs_f64()
+                > interval.max(prev_interval).as_secs_f64() * GAP_FACTOR
         });
-        last_tick = Some(started);
+        last_tick = Some((started, interval));
 
         let processes = config.process_every > 0 && tick % u64::from(config.process_every) == 0;
         let deep = if processes && config.deep_every > 0 && tick % u64::from(config.deep_every) == 0
@@ -450,6 +454,37 @@ mod tests {
             }
         }
         assert!(saw_gap);
+        s.stop();
+    }
+
+    #[test]
+    fn shortening_the_interval_is_not_a_gap() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let s = Sampler::spawn(
+            Box::new(FakeSource {
+                calls: Arc::clone(&calls),
+                delay: Duration::ZERO,
+            }),
+            SamplerConfig {
+                interval: Duration::from_secs(3),
+                channel_capacity: 16,
+                ..SamplerConfig::default()
+            },
+        )
+        .unwrap();
+        let ctl = s.control();
+        let first = s.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+        assert!(!first.gap_before);
+        // Wait well past 2.5 x the *new* interval, then shorten it: the
+        // next sample follows the old 3 s schedule and is not a gap.
+        std::thread::sleep(Duration::from_millis(2700));
+        ctl.set_interval(Duration::from_secs(1));
+        let next = s.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+        assert!(
+            !next.gap_before,
+            "interval change must not be flagged as a gap"
+        );
+        assert_eq!(ctl.stats.gaps.load(Ordering::Relaxed), 0);
         s.stop();
     }
 }

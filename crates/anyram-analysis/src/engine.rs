@@ -108,6 +108,17 @@ impl Analyzer {
         &self.platform
     }
 
+    /// Replace the configuration while keeping the collected history.
+    /// Pressure hysteresis restarts only when the thresholds changed.
+    pub fn set_config(&mut self, config: &Config) {
+        if config.pressure != self.config.pressure {
+            self.pressure =
+                PressureEvaluator::new(config.pressure.clone(), self.platform.page_size);
+            self.assessment = None;
+        }
+        self.config = config.clone();
+    }
+
     /// Ingest one sample. Returns a pressure transition, if any.
     pub fn ingest(&mut self, mut sample: Sample) -> Option<AlertEvent> {
         self.samples += 1;

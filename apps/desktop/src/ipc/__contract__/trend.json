@@ -1,0 +1,13 @@
+{
+  "hours": 1,
+  "points": [
+    {
+      "available_min": 15831810048,
+      "swap_max": 0,
+      "t": "2026-12-11T23:04:00.000Z",
+      "used_avg": 1036656640,
+      "used_max": 1036881920
+    }
+  ],
+  "source": "local history (per-minute aggregates)"
+}

@@ -1,0 +1,28 @@
+{
+  "automatic_actions": false,
+  "generated_at": "2026-12-11T23:04:22.447Z",
+  "pressure_level": "normal",
+  "recommendations": [
+    {
+      "evidence": [
+        "Normal: all evaluated signals are within normal ranges."
+      ],
+      "explanation": "Memory pressure is normal. High RAM usage by itself is not a problem: unused RAM is wasted RAM.",
+      "id": "pressure.normal",
+      "limitations": [],
+      "severity": "info",
+      "title": "No action needed"
+    },
+    {
+      "evidence": [
+        "5.06 GiB (32% of RAM) is file cache"
+      ],
+      "expected_benefit": "Clearing the cache would make things slower, not faster.",
+      "explanation": "The OS keeps recently used files in otherwise idle memory and gives it back instantly when programs need it. \"Cleaning\" it only forces files to be read from disk again.",
+      "id": "cache.do_not_clear",
+      "limitations": [],
+      "severity": "info",
+      "title": "The file cache is large — and that is good"
+    }
+  ]
+}
