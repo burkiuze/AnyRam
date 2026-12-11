@@ -4,13 +4,14 @@ What each adapter actually reads in this release. "Unsupported" values are
 reported as `null` with a reason, never as zero. `anyram doctor` prints the
 live matrix for the machine it runs on.
 
-Verification status (be precise about what was tested):
+Verification status (be precise about what was tested). The desktop app
+is built and tested in CI on Linux only.
 
 | Platform | Compiles | Unit/fixture tests run | Run on real hardware by the authors |
 |---|---|---|---|
 | Linux x86_64 | yes | yes | Ubuntu 24.04 container (kernel 6.18, cgroup v2, PSI) |
-| Windows x86_64 | clippy clean for `x86_64-pc-windows-gnu`; CI (MSVC) configured, not yet run | not yet (CI configured) | not yet |
-| macOS arm64 / x86_64 | clippy clean for `aarch64-apple-darwin` (core, platform, analysis); CI configured, not yet run | not yet (CI configured) | not yet |
+| Windows x86_64 | yes (CI, MSVC) | yes, in CI (135 tests) | not yet |
+| macOS arm64 | yes (CI) | yes, in CI (134 tests) | not yet |
 
 ## System metrics
 

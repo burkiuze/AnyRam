@@ -15,9 +15,9 @@ privileges. Everything runs offline; there is no telemetry, no account and
 no network access.
 
 > Status: early development (0.1.0, unreleased). Linux is the most
-> complete and the only platform the authors have run. Windows and macOS
-> code is cross-checked with `cargo clippy` for those targets and a CI
-> matrix is configured, but neither has been run on real hardware yet. See
+> complete and the only platform the authors have run. On Windows and macOS
+> the Rust workspace builds and its tests pass in CI (GitHub-hosted
+> runners), but the apps have not been used on real hardware yet. See
 > [platform matrix](docs/platform-matrix.md) and [limitations](#limitations).
 
 ## Features
@@ -121,7 +121,7 @@ Details: [docs/privacy.md](docs/privacy.md).
 
 | | Linux | Windows | macOS |
 |---|---|---|---|
-| Build & tests | run locally; CI configured | cross-target clippy locally; CI configured (tests not yet run) | cross-target clippy locally; CI configured (tests not yet run) |
+| Build & tests | locally + CI | CI: clippy + tests pass (CLI and libraries) | CI: clippy + tests pass (CLI and libraries) |
 | System memory | full (`/proc/meminfo`) | total/available/cache/commit | total/available/free/swap |
 | Pressure signals | PSI, swap-in, available, commit, cgroup v2 | available, commit | native pressure level, available |
 | Process PSS/USS | yes (`smaps_rollup`) | private working set / commit | no |
