@@ -1,0 +1,9 @@
+Name:	my (odd) app
+State:	R (running)
+PPid:	1000
+Uid:	0	0	0	0
+VmSize:	  102400 kB
+VmRSS:	   10240 kB
+RssAnon:	    8192 kB
+RssFile:	    2048 kB
+VmSwap:	       0 kB

@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/anyram-core",
+    "crates/anyram-platform",
+    "crates/anyram-analysis",
+    "crates/anyram-storage",
+    "crates/anyram-cli",
+]
+# The Tauri desktop shell needs WebKitGTK/WebView2 system libraries. It is kept
+# out of the default workspace so `cargo test --workspace` works on machines
+# without GUI dependencies. See docs/adr/0002-workspace-layout.md.
+exclude = ["apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/burkiuze/AnyRam"
+authors = ["AnyRAM contributors"]
+
+[workspace.dependencies]
+anyram-core = { path = "crates/anyram-core", version = "0.1.0" }
+anyram-platform = { path = "crates/anyram-platform", version = "0.1.0" }
+anyram-analysis = { path = "crates/anyram-analysis", version = "0.1.0" }
+anyram-storage = { path = "crates/anyram-storage", version = "0.1.0" }
+
+clap = { version = "4.6", features = ["derive"] }
+ctrlc = "3.5"
+directories = "6.0"
+libc = "0.2"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sysinfo = { version = "0.40", default-features = false, features = ["system", "user"] }
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+windows-sys = "0.101"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

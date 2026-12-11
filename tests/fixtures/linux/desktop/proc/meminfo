@@ -1,0 +1,17 @@
+MemTotal:       16303428 kB
+MemFree:          612340 kB
+MemAvailable:    9876544 kB
+Buffers:          123456 kB
+Cached:          8000000 kB
+SwapCached:        10240 kB
+Active:          7000000 kB
+Inactive:        5000000 kB
+Shmem:            500000 kB
+SReclaimable:     400000 kB
+SUnreclaim:       150000 kB
+SwapTotal:       2097148 kB
+SwapFree:        2000000 kB
+CommitLimit:    10249860 kB
+Committed_AS:   12000000 kB
+HugePages_Total:       0
+Hugepagesize:       2048 kB

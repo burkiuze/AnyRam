@@ -1,0 +1,10 @@
+Name:	editor
+State:	S (sleeping)
+PPid:	1
+Uid:	1000	1000	1000	1000
+VmSize:	 2097152 kB
+VmRSS:	  204800 kB
+RssAnon:	  153600 kB
+RssFile:	   40960 kB
+RssShmem:	   10240 kB
+VmSwap:	    2048 kB

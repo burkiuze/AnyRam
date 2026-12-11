@@ -1,0 +1,8 @@
+MemTotal:        4000000 kB
+MemFree:          100000 kB
+Buffers:           50000 kB
+Cached:           900000 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Committed_AS:   not-a-number kB
+CommitLimit:     2000000 kB
