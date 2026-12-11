@@ -65,21 +65,29 @@ fn anonymize(v: &mut Value, key: Option<&str>) {
     }
 }
 
-/// Collect `path.key` entries for every object key, following the first
-/// element of arrays.
-fn keys(v: &Value, prefix: &str, out: &mut BTreeSet<String>) {
+/// Keys of one payload: every `path.key` (following the first element of
+/// arrays), and the subset of paths whose value is a non-empty container.
+#[derive(Default)]
+struct Shape {
+    keys: BTreeSet<String>,
+    containers: BTreeSet<String>,
+}
+
+fn keys(v: &Value, prefix: &str, out: &mut Shape) {
     match v {
         Value::Object(m) => {
+            out.containers.insert(prefix.to_string());
             for (k, x) in m {
                 let p = format!("{prefix}.{k}");
-                out.insert(p.clone());
+                out.keys.insert(p.clone());
                 keys(x, &p, out);
             }
         }
         Value::Array(a) => {
             if let Some(first) = a.first() {
+                out.containers.insert(prefix.to_string());
                 let p = format!("{prefix}[]");
-                out.insert(p.clone());
+                out.keys.insert(p.clone());
                 keys(first, &p, out);
             }
         }
@@ -100,16 +108,7 @@ fn check(name: &str, value: &impl serde::Serialize) {
     let text = std::fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("{}: {e}; run with ANYRAM_UPDATE_CONTRACT=1", path.display()));
     let fixture: Value = serde_json::from_str(&text).expect("fixture json");
-    let (mut a, mut b) = (
-        BTreeSet::from([name.to_string()]),
-        BTreeSet::from([name.to_string()]),
-    );
-    keys(&v, name, &mut a);
-    keys(&fixture, name, &mut b);
-    // Keys only present in one side because a value was null/empty on this
-    // machine are tolerated; keys that exist in both trees must match.
-    let missing: Vec<_> = b.difference(&a).filter(|k| parent_present(k, &a)).collect();
-    let extra: Vec<_> = a.difference(&b).filter(|k| parent_present(k, &b)).collect();
+    let (missing, extra) = diff(name, &v, &fixture);
     assert!(
         missing.is_empty() && extra.is_empty(),
         "{name}: IPC contract changed.\n  missing now: {missing:?}\n  new: {extra:?}\n\
@@ -117,10 +116,50 @@ fn check(name: &str, value: &impl serde::Serialize) {
     );
 }
 
-/// A key counts as missing/extra only if its parent object exists on the
-/// other side too (otherwise the parent was null or an empty array there).
-fn parent_present(key: &str, set: &BTreeSet<String>) -> bool {
-    key.rfind('.').is_none_or(|i| set.contains(&key[..i]))
+/// Keys missing from `live` and keys new in `live`, compared with `fixture`.
+/// Keys only present on one side because a value was null or empty on the
+/// other machine (e.g. no cgroup limit) are tolerated; keys under
+/// containers present on both sides must match.
+fn diff(name: &str, live: &Value, fixture: &Value) -> (Vec<String>, Vec<String>) {
+    let (mut a, mut b) = (Shape::default(), Shape::default());
+    keys(live, name, &mut a);
+    keys(fixture, name, &mut b);
+    let missing = b
+        .keys
+        .difference(&a.keys)
+        .filter(|k| parent_present(k, &a.containers))
+        .cloned()
+        .collect();
+    let extra = a
+        .keys
+        .difference(&b.keys)
+        .filter(|k| parent_present(k, &b.containers))
+        .cloned()
+        .collect();
+    (missing, extra)
+}
+
+/// A key counts as missing/extra only if its parent is a non-empty object or
+/// array on the other side too (otherwise it was null or empty there).
+fn parent_present(key: &str, containers: &BTreeSet<String>) -> bool {
+    let parent = match (key.rfind('.'), key.ends_with("[]")) {
+        (_, true) => &key[..key.len() - 2],
+        (Some(i), false) => &key[..i],
+        (None, false) => return true,
+    };
+    containers.contains(parent)
+}
+
+#[test]
+fn diff_tolerates_null_containers_but_not_renames() {
+    let fixture = serde_json::json!({"a": 1, "c": null, "l": [], "o": {"x": 1}});
+    let live = serde_json::json!({"a": 1, "c": {"y": 2}, "l": [{"z": 1}], "o": {"x": 1}});
+    assert_eq!(diff("t", &live, &fixture), (vec![], vec![]));
+    assert_eq!(diff("t", &fixture, &live), (vec![], vec![]));
+    let renamed = serde_json::json!({"b": 1, "c": null, "l": [], "o": {"w": 1}});
+    let (missing, extra) = diff("t", &renamed, &fixture);
+    assert_eq!(missing, vec!["t.a".to_string(), "t.o.x".to_string()]);
+    assert_eq!(extra, vec!["t.b".to_string(), "t.o.w".to_string()]);
 }
 
 #[test]
